@@ -1,0 +1,593 @@
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Seventh-day Adventist Matriculation Hr. Sec. School, Trichy — Nurturing Minds, Building Futures." />
+  <title>Seventh-day Adventist Matriculation Hr. Sec. School, Trichy</title>
+  <style>
+    :root{
+      --blue:#0b2a5b;
+      --white:#ffffff;
+      --grey:#f2f4f7;
+      --text:#0f172a;
+      --muted:#475569;
+      --gold:#c9a227;
+      --card:#ffffff;
+      --border:rgba(15,23,42,.12);
+      --shadow:0 10px 30px rgba(2,6,23,.10);
+      --radius:18px;
+      --max:1100px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background:linear-gradient(180deg, var(--grey), #fff 40%, var(--grey));
+      line-height:1.6;
+    }
+    a{color:inherit}
+    .container{max-width:var(--max); margin:0 auto; padding:0 20px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:.55rem;
+      padding:12px 16px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:var(--white);
+      text-decoration:none;
+      font-weight:700;
+      transition:.2s ease;
+      box-shadow:0 6px 18px rgba(2,6,23,.06);
+      cursor:pointer;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{
+      background:var(--blue);
+      color:var(--white);
+      border-color:rgba(255,255,255,.18);
+    }
+    .btn.gold{
+      background:linear-gradient(135deg, #e7cf6a, var(--gold));
+      color:#1f2937;
+      border-color:rgba(31,41,55,.15);
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:.5rem;
+      padding:6px 10px;
+      border-radius:999px;
+      background:rgba(11,42,91,.08);
+      border:1px solid rgba(11,42,91,.14);
+      color:var(--blue);
+      font-weight:700;
+      font-size:.9rem;
+    }
+
+    header{
+      position:sticky; top:0; z-index:50;
+      background:rgba(255,255,255,.78);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid rgba(15,23,42,.08);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      min-width:220px;
+    }
+    .brand h1{
+      font-size:1rem; line-height:1.2; margin:0;
+      font-weight:900;
+      letter-spacing:.2px;
+    }
+    .brand small{display:block; color:var(--muted); font-weight:700; margin-top:2px}
+    nav ul{
+      list-style:none; margin:0; padding:0;
+      display:flex; gap:14px; align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    nav a{
+      text-decoration:none;
+      padding:8px 10px;
+      border-radius:999px;
+      font-weight:800;
+      color:rgba(15,23,42,.82);
+      border:1px solid transparent;
+    }
+    nav a:hover{
+      background:rgba(11,42,91,.06);
+      border-color:rgba(11,42,91,.12);
+      color:var(--blue);
+    }
+    .nav-cta{display:flex; gap:10px; align-items:center}
+
+    .hero{
+      padding:56px 0 26px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:before{
+      content:"";
+      position:absolute; inset:-120px -120px auto -120px;
+      height:420px;
+      background:
+        radial-gradient(700px 260px at 20% 30%, rgba(11,42,91,.22), transparent 60%),
+        radial-gradient(520px 240px at 80% 10%, rgba(201,162,39,.22), transparent 60%),
+        radial-gradient(520px 240px at 70% 70%, rgba(11,42,91,.12), transparent 60%);
+      pointer-events:none;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:26px;
+      align-items:stretch;
+      position:relative;
+    }
+    .hero h2{
+      margin:14px 0 10px;
+      font-size: clamp(1.8rem, 3.2vw, 3rem);
+      line-height:1.15;
+      letter-spacing:-.4px;
+    }
+    .hero p{
+      margin:0 0 18px;
+      color:rgba(15,23,42,.78);
+      font-weight:650;
+      max-width:62ch;
+    }
+    .hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:10px}
+    .hero-card{
+      background:rgba(255,255,255,.86);
+      border:1px solid rgba(15,23,42,.10);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:18px;
+      position:relative;
+    }
+    .stats{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-top:12px;
+    }
+    .stat{
+      background:var(--card);
+      border:1px solid rgba(15,23,42,.10);
+      border-radius:16px;
+      padding:14px;
+    }
+    .stat b{display:block; font-size:1.05rem}
+    .stat span{color:var(--muted); font-weight:700; font-size:.92rem}
+    .notice{
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius:16px;
+      border:1px dashed rgba(11,42,91,.25);
+      background:rgba(11,42,91,.06);
+      color:rgba(15,23,42,.82);
+      font-weight:700;
+      font-size:.95rem;
+    }
+
+    section{padding:44px 0}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:16px; flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+    .section-title h3{
+      margin:0;
+      font-size: clamp(1.35rem, 2.2vw, 2rem);
+      letter-spacing:-.2px;
+    }
+    .section-title p{
+      margin:0;
+      color:var(--muted);
+      font-weight:700;
+      max-width:70ch;
+    }
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:14px;
+    }
+    .grid-2{
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:14px;
+    }
+    .card{
+      background:rgba(255,255,255,.9);
+      border:1px solid rgba(15,23,42,.10);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:0 10px 26px rgba(2,6,23,.06);
+    }
+    .card h4{margin:0 0 8px; font-size:1.1rem}
+    .card p{margin:0; color:rgba(15,23,42,.78); font-weight:650}
+    .icon{
+      width:42px; height:42px; border-radius:14px;
+      display:grid; place-items:center;
+      background:rgba(201,162,39,.18);
+      border:1px solid rgba(201,162,39,.28);
+      color:#6b4f00;
+      margin-bottom:10px;
+      font-weight:900;
+    }
+
+    .contact-wrap{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    .contact-list{
+      margin:10px 0 0;
+      padding:0;
+      list-style:none;
+      display:grid;
+      gap:10px;
+    }
+    .contact-list li{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:12px 12px;
+      border-radius:16px;
+      border:1px solid rgba(15,23,42,.10);
+      background:rgba(255,255,255,.9);
+    }
+    .badge{
+      width:34px; height:34px; border-radius:12px;
+      display:grid; place-items:center;
+      background:rgba(11,42,91,.10);
+      border:1px solid rgba(11,42,91,.16);
+      color:var(--blue);
+      font-weight:900;
+      flex:0 0 auto;
+    }
+    form{
+      display:grid;
+      gap:10px;
+      margin-top:10px;
+    }
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(15,23,42,.14);
+      background:rgba(255,255,255,.95);
+      font:inherit;
+      outline:none;
+    }
+    input:focus, textarea:focus{
+      border-color:rgba(11,42,91,.45);
+      box-shadow:0 0 0 4px rgba(11,42,91,.10);
+    }
+    textarea{min-height:120px; resize:vertical}
+    .form-row{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+
+    footer{
+      padding:26px 0 40px;
+      border-top:1px solid rgba(15,23,42,.08);
+      background:rgba(255,255,255,.65);
+    }
+    .footer-grid{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px; flex-wrap:wrap;
+    }
+    .fine{color:var(--muted); font-weight:700; font-size:.95rem}
+
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .contact-wrap{grid-template-columns:1fr}
+      .form-row{grid-template-columns:1fr}
+      .brand{min-width:auto}
+      nav ul{gap:8px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <div class="brand" aria-label="School brand">
+          <img
+            src="https://wixmp-a85a29aaf55baa3e5171a82d.wixmp.com/8311566c-1cda-4758-9903-ce4c21e74329.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1cm46YXBwOjAyNWI2YzZhOWUxZTQ4NGY4NzBhMjk2ZWJiMzZmNDRiIiwib2JqIjpbW3sicGF0aCI6Ii84MzExNTY2Yy0xY2RhLTQ3NTgtOTkwMy1jZTRjMjFlNzQzMjkucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXSwiaXNzIjoidXJuOmFwcDowMjViNmM2YTllMWU0ODRmODcwYTI5NmViYjM2ZjQ0YiIsImlhdCI6MTc3NTE5MTgyMCwianRpIjoiMWZlNmVkNzIzNzMxIiwiZXhwIjoxNzc1MjAyNjMwfQ.tsS7gL9DPps_wWa2UEKBY4sSUPNM5y0jbJeHLeKf-Ro&filename=Screenshot%202026-04-03%20101724.png"
+            alt="School logo"
+            style="width:42px;height:42px;border-radius:12px;object-fit:cover;box-shadow:0 10px 22px rgba(11,42,91,.25);"
+          />
+          <div>
+            <h1>Seventh-day Adventist Matriculation Hr. Sec. School, Trichy</h1>
+            <small>Nurturing Minds, Building Futures</small>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation">
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#academics">Academics</a></li>
+            <li><a href="#facilities">Facilities</a></li>
+            <li><a href="#admissions">Admissions</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-cta">
+          <a class="btn gold" href="#admissions">Apply Now</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="pill">Trichy • Matriculation • Higher Secondary</span>
+            <h2>Seventh-day Adventist Matriculation Hr. Sec. School, Trichy</h2>
+            <p>
+              Nurturing Minds, Building Futures — a supportive learning environment that encourages
+              academic excellence, character development, and confident communication.
+            </p>
+            <div class="hero-actions">
+              <a class="btn primary" href="#admissions">Admissions</a>
+              <a class="btn" href="#contact">Contact Us</a>
+            </div>
+
+            <div class="notice">
+              Tip: Update the text as needed (programs, achievements, timings, etc.).
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Quick info">
+            <h3 style="margin:0 0 6px; letter-spacing:-.2px;">Quick Info</h3>
+            <p style="margin:0; color:var(--muted); font-weight:750;">
+              New Raja Colony, Beemanagar, Tiruchirappalli – 620001, Tamil Nadu, India
+            </p>
+
+            <div class="stats" aria-label="Highlights">
+              <div class="stat">
+                <b>Academics</b>
+                <span>Structured curriculum</span>
+              </div>
+              <div class="stat">
+                <b>Activities</b>
+                <span>Clubs & events</span>
+              </div>
+              <div class="stat">
+                <b>Care</b>
+                <span>Student wellbeing</span>
+              </div>
+              <div class="stat">
+                <b>Values</b>
+                <span>Character building</span>
+              </div>
+            </div>
+
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn" href="#contact">Get Directions</a>
+              <a class="btn" href="#contact">Enquire</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3>About</h3>
+            <p>A school community focused on strong fundamentals, respectful discipline, and holistic growth.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon">M</div>
+            <h4>Mission</h4>
+            <p>To nurture every learner with knowledge, values, and skills for a bright future.</p>
+          </div>
+          <div class="card">
+            <div class="icon">V</div>
+            <h4>Vision</h4>
+            <p>To build confident, compassionate students prepared for higher studies and life.</p>
+          </div>
+          <div class="card">
+            <div class="icon">C</div>
+            <h4>Core Values</h4>
+            <p>Integrity, respect, responsibility, and service to the community.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="academics">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3>Academics</h3>
+            <p>Clear learning goals, supportive teaching, and regular assessments to help students excel.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4>Curriculum</h4>
+            <p>
+              Matriculation & Higher Secondary learning with emphasis on languages, mathematics, science,
+              social studies, and computer literacy.
+            </p>
+          </div>
+          <div class="card">
+            <h4>Co-curricular</h4>
+            <p>
+              Activities that encourage creativity and leadership—clubs, competitions, assemblies, and events.
+            </p>
+          </div>
+          <div class="card">
+            <h4>Student Support</h4>
+            <p>
+              Mentoring and guidance to help students build confidence, study habits, and communication skills.
+            </p>
+          </div>
+          <div class="card">
+            <h4>Assessment</h4>
+            <p>Continuous evaluation with feedback to strengthen fundamentals and improve performance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="facilities">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3>Facilities</h3>
+            <p>Safe, clean, and student-friendly spaces that support learning and development.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon">🏫</div>
+            <h4>Classrooms</h4>
+            <p>Well-ventilated classrooms designed for focused learning.</p>
+          </div>
+          <div class="card">
+            <div class="icon">📚</div>
+            <h4>Library</h4>
+            <p>Reading resources to build knowledge, vocabulary, and curiosity.</p>
+          </div>
+          <div class="card">
+            <div class="icon">🧪</div>
+            <h4>Labs</h4>
+            <p>Practical learning support for science and computer education.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="admissions">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3>Admissions</h3>
+            <p>Enquire for availability, eligibility, and required documents.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4>How to Apply</h4>
+            <p>
+              1) Contact the school office<br/>
+              2) Collect/submit the application form<br/>
+              3) Provide required documents<br/>
+              4) Confirm admission after verification
+            </p>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn primary" href="#contact">Enquire Now</a>
+              <a class="btn" href="#contact">Required Documents</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4>Required Documents (Typical)</h4>
+            <p>
+              • Birth certificate / Aadhaar (as applicable)<br/>
+              • Previous school records / Transfer certificate<br/>
+              • Passport-size photos<br/>
+              • Address proof (if required)
+            </p>
+            <p style="margin-top:10px; color:var(--muted); font-weight:750;">
+              Note: Final requirements may vary by class/grade.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h3>Contact</h3>
+            <p>Reach out for admissions, fee details, or general enquiries.</p>
+          </div>
+        </div>
+
+        <div class="contact-wrap">
+          <div class="card">
+            <h4 style="margin:0 0 6px;">School Office</h4>
+            <p style="margin:0; color:var(--muted); font-weight:750;">
+              New Raja Colony, Beemanagar, Tiruchirappalli – 620001, Tamil Nadu, India
+            </p>
+
+            <ul class="contact-list">
+              <li>
+                <div class="badge">⏰</div>
+                <div>
+                  <div style="font-weight:900;">Office Hours</div>
+                  <div style="color:var(--muted); font-weight:750;">Mon–Fri: 9:00 AM – 4:00 PM</div>
+                </div>
+              </li>
+            </ul>
+
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&query=New%20Raja%20Colony%2C%20Beemanagar%2C%20Tiruchirappalli%20620001" target="_blank" rel="noopener">Open in Maps</a>
+              <a class="btn gold" href="#admissions">Admissions</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4 style="margin:0 0 6px;">Send a Message</h4>
+            <p style="margin:0; color:var(--muted); font-weight:750;">
+              This is a front-end form template. Connect it to your email/service as needed.
+            </p>
+
+            <form onsubmit="event.preventDefault(); alert('Thanks! Please connect this form to your email/service.');">
+              <div class="form-row">
+                <input required name="name" placeholder="Full name" />
+                <input required type="tel" name="phone" placeholder="Phone number" />
+              </div>
+              <input required type="email" name="email" placeholder="Email address" />
+              <textarea required name="message" placeholder="Your message"></textarea>
+              <button class="btn primary" type="submit">Submit</button>
+              <div class="fine">By submitting, you agree to be contacted by the school.</div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="fine">
+          <b style="color:var(--blue);">Seventh-day Adventist Matriculation Hr. Sec. School, Trichy</b><br/>
+          © <span id="year"></span> • All rights reserved
+        </div>
+        <div class="fine">
+          <a href="#home" style="text-decoration:none; font-weight:900;">Back to top</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+```
